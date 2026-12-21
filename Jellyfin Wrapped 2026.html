@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jellyfin Wrapped 2026</title>
+<meta name="claude:search" content="A Spotify-Wrapped parody for a private Jellyfin server shared by a friend group. Full-screen slides count up hours streamed, top shows and give each friend their own slide with playful roasts as you scroll.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap">
+<style>
+:root{--bg:#231a5c;--fg:#fff4e0;--ac:#ff6fa5;font-family:"Bricolage Grotesque",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:#231a5c}
+body{margin:0;background:#231a5c}
+wrapped-slide{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;min-height:100svh;padding:2rem clamp(1.5rem,7vw,6rem);scroll-snap-align:start;background:var(--bg);color:var(--fg);overflow:hidden}
+wrapped-slide[theme=pink]{--bg:#ff6fa5;--c1:#ff6fa5;--c2:#ffb36b;--c3:#ffe27a;--c4:#ff4f8b;--fg:#2a0f3d;--ac:#5b1a8f}
+wrapped-slide[theme=cyan]{--bg:#00a4dc;--c1:#00a4dc;--c2:#7ee8d0;--c3:#b9a6ff;--c4:#4ea0ff;--fg:#06223a;--ac:#08306b}
+wrapped-slide[theme=butter]{--bg:#ffd84a;--c1:#ffd84a;--c2:#ff9f5a;--c3:#ff7fb0;--c4:#fff0a0;--fg:#2c1a5e;--ac:#b0125b}
+wrapped-slide[theme=violet]{--bg:#aa5cc3;--c1:#aa5cc3;--c2:#5b3fd6;--c3:#e04fb8;--c4:#3fa0e8;--fg:#fff4e0;--ac:#ffd84a}
+wrapped-slide[theme=ink]{--bg:#120d33;--c1:#120d33;--c2:#3b1b78;--c3:#0a5c8f;--c4:#7a1f6b;--fg:#fff4e0;--ac:#5ee7ff}
+wrapped-slide::before,wrapped-slide::after{content:"";position:absolute;inset:-70%;z-index:-2;pointer-events:none;background:repeating-radial-gradient(circle at 28% 32%,var(--c1) 0,var(--c2) 6%,var(--c3) 12%,var(--c4) 18%,var(--c1) 24%);animation:dye 48s linear infinite;translate:0 calc(var(--py,0)*-9%)}
+wrapped-slide::after{z-index:-1;background:repeating-radial-gradient(circle at 76% 70%,transparent 0,var(--c3) 5%,transparent 10%,var(--c2) 15%,transparent 20%);mix-blend-mode:soft-light;opacity:.85;animation-duration:70s;animation-direction:reverse}
+wrapped-slide:not([on])::before,wrapped-slide:not([on])::after{animation-play-state:paused}
+@keyframes dye{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.18)}100%{transform:rotate(360deg) scale(1)}}
+.w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(5deg) scale(.9)}
+wrapped-slide[on] .w{opacity:1;transform:none;transition:opacity .4s calc(var(--i)*90ms),transform .7s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*90ms)}
+wrapped-slide[on] wrapped-stat{animation:pop .8s cubic-bezier(.3,1.7,.5,1) .2s both}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg)}to{transform:none}}
+wrapped-slide[on] li{animation:slide .6s cubic-bezier(.2,.9,.3,1) both}
+wrapped-slide[on] li:nth-child(2){animation-delay:.15s}
+wrapped-slide[on] li:nth-child(3){animation-delay:.3s}
+wrapped-slide[on] li:nth-child(4){animation-delay:.45s}
+@keyframes slide{from{opacity:0;transform:translateX(-1.2rem)}}
+@property --p{syntax:'<angle>';initial-value:0deg;inherits:false}
+.pie{position:relative;width:clamp(200px,42vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.pie .fill{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2fbf71 0 30%,#ff4f8b 0 60%,#3b2a8f 0 100%);-webkit-mask:conic-gradient(#000 var(--p),transparent 0);mask:conic-gradient(#000 var(--p),transparent 0);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+wrapped-slide[on] .pie .fill{animation:sweep 1.4s cubic-bezier(.2,.8,.2,1) .2s forwards}
+@keyframes sweep{from{--p:0deg}to{--p:360deg}}
+.pie span{position:relative;display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#fff4e0;font-size:clamp(2.4rem,8vw,4.2rem)}
+.legend li{display:flex;align-items:center;gap:.7rem}
+.legend i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%}
+h1,h2,p{margin:0}
+h1{font-size:clamp(3.2rem,13vw,10rem);font-weight:800;line-height:.9;letter-spacing:-.04em}
+h2{font-size:clamp(1.8rem,6.5vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.03em;max-width:16ch}
+p{font-size:clamp(1.05rem,2.4vw,1.6rem);max-width:36ch;line-height:1.3}
+.hint{opacity:.7;font-size:.95rem}
+wrapped-stat{display:block;font-size:clamp(4.5rem,22vw,13rem);font-weight:800;line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ac)}
+.rows{display:grid;gap:.9rem;width:min(100%,46rem)}
+.row{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:end}
+.row b{font-size:clamp(1.05rem,2.6vw,1.5rem)}
+.row span{font-weight:800;font-variant-numeric:tabular-nums}
+.row i{grid-column:1/-1;display:block;height:.7rem;background:color-mix(in srgb,var(--fg) 18%,transparent);border-radius:9px;overflow:hidden}
+.row i::after{content:"";display:block;height:100%;background:var(--ac);border-radius:9px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+wrapped-slide[on] .row i::after{transform:scaleX(var(--w))}
+.row small{grid-column:1/-1;opacity:.75;font-size:.9rem}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:.8rem;max-width:40rem}
+li{font-size:clamp(1.05rem,2.4vw,1.45rem);line-height:1.25}
+li b{color:var(--ac)}
+#bar{position:fixed;top:0;left:0;height:6px;width:100%;background:linear-gradient(90deg,#ff6fa5,#ffd84a,#7ee8d0,#00a4dc,#aa5cc3);transform-origin:left;transform:scaleX(0);z-index:9}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row i::after{transition:none}wrapped-slide::before,wrapped-slide::after{animation:none}.w{opacity:1;transform:none}wrapped-slide[on] wrapped-stat,wrapped-slide[on] li,wrapped-slide[on] .pie .fill{animation:none;--p:360deg}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<main>
+
+<wrapped-slide theme="ink">
+  <h1>Jellyfin<br>Wrapped<br>2026</h1>
+  <p>A look back on the best service you pay with love and admiration for me! Nine users, 0 subscriptions.</p>
+  <p class="hint">You can always send me money, of course!</p>
+</wrapped-slide>
+
+<wrapped-slide theme="pink">
+  <h2>Together you streamed</h2>
+  <wrapped-stat value="400" suffix=" h"></wrapped-stat>
+  <p>That’s almost 17 full days of content, served from a box that is definitely on fire.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="cyan">
+  <h2>The shows you couldn’t put down</h2>
+  <wrapped-bars data-rows='[["The Great",60.2,"1 viewer, with the screen on a lot"],["Fringe",30.7,"1 viewer"],["Clarkson’s Farm",29.4,"2 viewers, same tractor"],["The West Wing",24.9,"1 viewer"],["Godfather of Harlem",24.1,"1 viewer"]]'></wrapped-bars>
+  <p class="hint">House of the Dragon finished just behind at 23.6 h.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="butter">
+  <h2>Movie night, ranked</h2>
+  <wrapped-bars data-rows='[["The Super Mario Galaxy Movie",3.8,"4 viewers, the only thing everyone agreed on"],["The Fellowship of the Ring",3.7,"1 viewer, one sitting"],["Avatar Aang: The Last Airbender",3.1,"3 viewers, started and stopped a lot"],["American Gangster",2.9,"1 viewer"],["Project Hail Mary",2.5,"1 viewer"]]'></wrapped-bars>
+</wrapped-slide>
+
+<wrapped-slide theme="violet">
+  <h2>Leaderboard of my regulars</h2>
+  <wrapped-bars data-rows='[["Joran",188],["Lenny",31],["Jorre",25,"includes some of Lisa"],["Wim",23],["Brent",22,"includes some of Jolien"],["Filip",5.5],["Lisa",1.3],["Cato",0.6],["Emma",0.015]]'></wrapped-bars>
+  <p class="hint">Now, one at a time, from the bottom.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="pink">
+  <h2>Emma</h2>
+  <wrapped-stat value="54" suffix=" sec"></wrapped-stat>
+  <p>One episode of Horseland, “You Can’t Judge a Girl by Her Limo”, and a clean exit. We respect the minimalism.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="cyan">
+  <h2>Cato</h2>
+  <wrapped-stat value="33" suffix=" min"></wrapped-stat>
+  <p>Harry Potter and the Chamber of Secrets, started twice, in February and again in March. Never finished. The chamber remains unopened.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="butter">
+  <h2>Lisa</h2>
+  <wrapped-stat value="1.3" decimals="1" suffix=" h"></wrapped-stat>
+  <p>The Mario movie, Heated Rivalry episode 1, and The Devil Wears Prada starting at 4:36 a.m. That’s pregnancy insomnia with good taste. We’re looking forward to seeing Elara use our services as well, of course. Gratz!!</p>
+</wrapped-slide>
+
+<wrapped-slide theme="violet">
+  <h2>Filip</h2>
+  <wrapped-stat value="5.5" decimals="1" suffix=" h"></wrapped-stat>
+  <p>Austin Powers twice in three days, then the sequel. Gave Sinners three tries on three screens, then picked Project Hail Mary and stayed for all 2.5 hours.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="ink">
+  <h2>Brent, and Jolien</h2>
+  <wrapped-stat value="22" suffix=" h"></wrapped-stat>
+  <ul>
+    <li><b>Probably Brent:</b> cartoons that aren’t for children, vampires in a house share, and Britons lying on camera. A balanced diet, if you squint. Rick and Morty season 9 vanished in one Friday night, minus episode 4, which got away.</li>
+    <li><b>Probably Jolien:</b> Death Becomes Her, Anora, and the Mario movie three nights in a row.</li>
+    <li><b>Definitely both:</b> Would I Lie to You? (10.5 h) and a Tulsa King episode paused for 8 hours.</li>
+  </ul>
+  <p class="hint">Forensic guesses, no warranty.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="pink">
+  <h2>Wim</h2>
+  <wrapped-stat value="23" suffix=" h"></wrapped-stat>
+  <p>All of The White Lotus season 3 in a week, plus Heated Rivalry episode 1 on five different days before reaching episode 2. Commitment issues, but make it cinematic.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="cyan">
+  <h2>Jorre</h2>
+  <wrapped-stat value="25" suffix=" h"></wrapped-stat>
+  <p>Almost all House of the Dragon, and not all of it Jorre’s. Lisa borrowed the account through her pregnancy, with long afternoons on the couch. One episode took 29 playback attempts in 23 minutes. Elara now decides what plays.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="butter">
+  <h2>Lenny</h2>
+  <wrapped-stat value="31" suffix=" h"></wrapped-stat>
+  <p>Clarkson’s Farm across three months, 11 episodes of Friends in one evening, then seven weeks of silence. Switched device names from “cumbox” to “AndroidTV” in October. A glow-up.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="violet">
+  <h2>Joran</h2>
+  <wrapped-stat value="188" suffix=" h"></wrapped-stat>
+  <p>The Great, Fringe and The West Wing, often through the night and sometimes in ways that suggest nobody was in the room. One day logged 23.8 hours. Five different screens, all of them on.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="cyan">
+  <h2>Transcode shame</h2>
+  <wrapped-stat value="5" suffix="%"></wrapped-stat>
+  <p>Roughly this much of your playback made the CPU sweat. Lisa’s iPhone transcoded 100% of what it ever played.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="pink">
+  <h2>Busiest month: October</h2>
+  <wrapped-stat value="104" suffix=" h"></wrapped-stat>
+  <p>A big chunk of the year, courtesy of two marathons and a lot of screens left on.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="butter">
+  <h2>The service report</h2>
+  <div class="pie" role="img" aria-label="Pie chart: 100% uptime, 100% customer satisfaction, 4000 unfulfilled requests"><div class="fill"></div><span>😎</span></div>
+  <ul class="legend">
+    <li><i style="background:#2fbf71"></i>100% uptime</li>
+    <li><i style="background:#ff4f8b"></i>100% customer satisfaction</li>
+    <li><i style="background:#3b2a8f"></i>4000 unfulfilled requests</li>
+  </ul>
+  <p class="hint">Small note: based on my own feeling. Please don’t sue me.</p>
+</wrapped-slide>
+
+<wrapped-slide theme="ink">
+  <h2>Reviews</h2>
+  <ul>
+    <li>“Best service ever” – Luka</li>
+    <li>“What a viewing experience” – Luka</li>
+    <li>“netflix, prime who? jellyfin is where it's @!!” – Luka</li>
+  </ul>
+  <p>Rated five stars ★★★★★</p>
+</wrapped-slide>
+
+</main>
+<script>
+class WrappedSlide extends HTMLElement{
+  connectedCallback(){
+    this.io=new IntersectionObserver(([e])=>{
+      if(e.isIntersecting){this.setAttribute('on','');this.querySelectorAll('wrapped-stat').forEach(s=>s.run())}
+    },{threshold:.5});
+    this.io.observe(this);
+  }
+}
+class WrappedStat extends HTMLElement{
+  connectedCallback(){this.fmt(0)}
+  fmt(v){const d=+this.getAttribute('decimals')||0;this.textContent=v.toFixed(d)+(this.getAttribute('suffix')||'')}
+  run(){
+    if(this.done)return;this.done=true;
+    const to=+this.getAttribute('value');
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches){this.fmt(to);return}
+    const t0=performance.now();
+    const f=t=>{const k=Math.min(1,(t-t0)/1600);this.fmt(to*(1-Math.pow(1-k,4)));if(k<1)requestAnimationFrame(f)};
+    requestAnimationFrame(f);
+  }
+}
+class WrappedBars extends HTMLElement{
+  connectedCallback(){
+    const r=JSON.parse(this.dataset.rows),max=Math.max(...r.map(x=>x[1]));
+    this.className='rows';
+    this.innerHTML=r.map(([l,v,s])=>`<div class="row" style="--w:${(v/max).toFixed(3)}"><b>${l}</b><span>${v<1?v.toFixed(2):v} h</span><i></i>${s?`<small>${s}</small>`:''}</div>`).join('');
+  }
+}
+customElements.define('wrapped-slide',WrappedSlide);
+customElements.define('wrapped-stat',WrappedStat);
+customElements.define('wrapped-bars',WrappedBars);
+document.querySelectorAll('h1,h2').forEach(h=>{let i=0;[...h.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});n.replaceWith(f)})});
+const slides=[...document.querySelectorAll('wrapped-slide')];
+const par=()=>slides.forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--py',Math.max(-1,Math.min(1,r.top/innerHeight)).toFixed(3))});
+addEventListener('scroll',par,{passive:true});par();
+addEventListener('scroll',()=>{const d=document.documentElement;
+  document.getElementById('bar').style.transform='scaleX('+scrollY/Math.max(1,d.scrollHeight-innerHeight)+')'},{passive:true});
+</script>
+</body>
+</html>
