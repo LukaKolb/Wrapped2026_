@@ -3,24 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
 <title>Jellyfin Wrapped 2026</title>
-<meta name="claude:search" content="A Spotify-Wrapped parody for a private Jellyfin server shared by a friend group. Full-screen slides count up hours streamed, top shows and give each friend their own slide with playful roasts as you scroll.">
+<meta name="claude:search" content="A phone-friendly Spotify-Wrapped parody for a private Jellyfin server. A Three.js tie-dye background and floating 3D shapes react to scrolling while full-screen slides count up hours and roast each friend.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,800&display=swap">
 <style>
-:root{--bg:#231a5c;--fg:#fff4e0;--ac:#ff6fa5;font-family:"Bricolage Grotesque",system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--fg:#fff4e0;--ac:#ffe14a;font-family:"Bricolage Grotesque",system-ui,sans-serif;box-sizing:border-box}
 *{box-sizing:border-box}
-html{scroll-snap-type:y proximity;scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px);background:#231a5c}
-body{margin:0;background:#231a5c}
-wrapped-slide{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;gap:1.2rem;min-height:100svh;padding:2rem clamp(1.5rem,7vw,6rem);scroll-snap-align:start;background:var(--bg);color:var(--fg);overflow:hidden}
-wrapped-slide[theme=pink]{--bg:#ff6fa5;--c1:#ff6fa5;--c2:#ffb36b;--c3:#ffe27a;--c4:#ff4f8b;--fg:#2a0f3d;--ac:#5b1a8f}
-wrapped-slide[theme=cyan]{--bg:#00a4dc;--c1:#00a4dc;--c2:#7ee8d0;--c3:#b9a6ff;--c4:#4ea0ff;--fg:#06223a;--ac:#08306b}
-wrapped-slide[theme=butter]{--bg:#ffd84a;--c1:#ffd84a;--c2:#ff9f5a;--c3:#ff7fb0;--c4:#fff0a0;--fg:#2c1a5e;--ac:#b0125b}
-wrapped-slide[theme=violet]{--bg:#aa5cc3;--c1:#aa5cc3;--c2:#5b3fd6;--c3:#e04fb8;--c4:#3fa0e8;--fg:#fff4e0;--ac:#ffd84a}
-wrapped-slide[theme=ink]{--bg:#120d33;--c1:#120d33;--c2:#3b1b78;--c3:#0a5c8f;--c4:#7a1f6b;--fg:#fff4e0;--ac:#5ee7ff}
-wrapped-slide::before,wrapped-slide::after{content:"";position:absolute;inset:-70%;z-index:-2;pointer-events:none;background:repeating-radial-gradient(circle at 28% 32%,var(--c1) 0,var(--c2) 6%,var(--c3) 12%,var(--c4) 18%,var(--c1) 24%);animation:dye 48s linear infinite;translate:0 calc(var(--py,0)*-9%)}
-wrapped-slide::after{z-index:-1;background:repeating-radial-gradient(circle at 76% 70%,transparent 0,var(--c3) 5%,transparent 10%,var(--c2) 15%,transparent 20%);mix-blend-mode:soft-light;opacity:.85;animation-duration:70s;animation-direction:reverse}
-wrapped-slide:not([on])::before,wrapped-slide:not([on])::after{animation-play-state:paused}
-@keyframes dye{0%{transform:rotate(0) scale(1)}50%{transform:rotate(180deg) scale(1.18)}100%{transform:rotate(360deg) scale(1)}}
+html{scroll-snap-type:y proximity;scroll-behavior:smooth;background:#1a1250}
+body{margin:0;color:var(--fg);overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+main{position:relative;z-index:1}
+wrapped-slide{--c1:#1a1250;--c2:#4a1d96;--c3:#0b6fa8;--c4:#9b1d6b;position:relative;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;min-height:100svh;padding:max(2rem,env(safe-area-inset-top)) clamp(1.25rem,6vw,6rem) max(2rem,env(safe-area-inset-bottom));scroll-snap-align:start;overflow:hidden}
+wrapped-slide[theme=pink]{--c1:#c2185b;--c2:#ff5c8a;--c3:#ff9a3c;--c4:#7b1fa2}
+wrapped-slide[theme=cyan]{--c1:#006d9c;--c2:#00b3b3;--c3:#3a6df0;--c4:#6a3fd0}
+wrapped-slide[theme=butter]{--c1:#d9480f;--c2:#f59f00;--c3:#e64980;--c4:#862e9c}
+wrapped-slide[theme=violet]{--c1:#5f3dc4;--c2:#9c36b5;--c3:#e64980;--c4:#1c7ed6}
+.nogl wrapped-slide{background:linear-gradient(135deg,var(--c1),var(--c2),var(--c3),var(--c4))}
+h1,h2,p{margin:0;text-shadow:0 2px 18px rgba(20,8,50,.45)}
+h1{font-size:clamp(3rem,15vw,10rem);font-weight:800;line-height:.9;letter-spacing:-.04em}
+h2{font-size:clamp(1.9rem,8vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.03em;max-width:16ch}
+p{font-size:clamp(1.05rem,4.2vw,1.6rem);max-width:36ch;line-height:1.3}
+.hint{opacity:.8;font-size:clamp(.9rem,3.4vw,1.05rem)}
+wrapped-stat{display:block;font-size:clamp(4.2rem,24vw,13rem);font-weight:800;line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ac);text-shadow:0 6px 28px rgba(20,8,50,.4)}
+.rows{display:grid;gap:.9rem;width:min(100%,46rem)}
+.row{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:end}
+.row b{font-size:clamp(1.05rem,4vw,1.5rem);overflow-wrap:anywhere}
+.row span{font-weight:800;font-variant-numeric:tabular-nums}
+.row i{grid-column:1/-1;display:block;height:.7rem;background:rgba(255,244,224,.22);border-radius:9px;overflow:hidden}
+.row i::after{content:"";display:block;height:100%;background:var(--ac);border-radius:9px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+wrapped-slide[on] .row i::after{transform:scaleX(var(--w))}
+.row small{grid-column:1/-1;opacity:.8;font-size:.9rem}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:.8rem;max-width:40rem}
+li{font-size:clamp(1.05rem,3.9vw,1.45rem);line-height:1.25;text-shadow:0 2px 14px rgba(20,8,50,.4)}
+li b{color:var(--ac)}
+#bar{position:fixed;top:0;left:0;height:6px;width:100%;background:#ffe14a;transform-origin:left;transform:scaleX(0);z-index:9}
 .w{display:inline-block;opacity:0;transform:translateY(.5em) rotate(5deg) scale(.9)}
 wrapped-slide[on] .w{opacity:1;transform:none;transition:opacity .4s calc(var(--i)*90ms),transform .7s cubic-bezier(.3,1.7,.5,1) calc(var(--i)*90ms)}
 wrapped-slide[on] wrapped-stat{animation:pop .8s cubic-bezier(.3,1.7,.5,1) .2s both}
@@ -28,51 +45,33 @@ wrapped-slide[on] wrapped-stat{animation:pop .8s cubic-bezier(.3,1.7,.5,1) .2s b
 wrapped-slide[on] li{animation:slide .6s cubic-bezier(.2,.9,.3,1) both}
 wrapped-slide[on] li:nth-child(2){animation-delay:.15s}
 wrapped-slide[on] li:nth-child(3){animation-delay:.3s}
-wrapped-slide[on] li:nth-child(4){animation-delay:.45s}
 @keyframes slide{from{opacity:0;transform:translateX(-1.2rem)}}
 @property --p{syntax:'<angle>';initial-value:0deg;inherits:false}
-.pie{position:relative;width:clamp(200px,42vw,300px);aspect-ratio:1;display:grid;place-items:center}
+.pie{position:relative;width:clamp(190px,56vw,300px);aspect-ratio:1;display:grid;place-items:center}
 .pie .fill{position:absolute;inset:0;border-radius:50%;background:conic-gradient(#2fbf71 0 30%,#ff4f8b 0 60%,#3b2a8f 0 100%);-webkit-mask:conic-gradient(#000 var(--p),transparent 0);mask:conic-gradient(#000 var(--p),transparent 0);box-shadow:0 14px 30px rgba(0,0,0,.25)}
 wrapped-slide[on] .pie .fill{animation:sweep 1.4s cubic-bezier(.2,.8,.2,1) .2s forwards}
 @keyframes sweep{from{--p:0deg}to{--p:360deg}}
-.pie span{position:relative;display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#fff4e0;font-size:clamp(2.4rem,8vw,4.2rem)}
+.pie span{position:relative;display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#fff4e0;font-size:clamp(2.4rem,11vw,4.2rem)}
 .legend li{display:flex;align-items:center;gap:.7rem}
 .legend i{flex:none;width:1.1rem;height:1.1rem;border-radius:50%}
-h1,h2,p{margin:0}
-h1{font-size:clamp(3.2rem,13vw,10rem);font-weight:800;line-height:.9;letter-spacing:-.04em}
-h2{font-size:clamp(1.8rem,6.5vw,4.6rem);font-weight:800;line-height:1;letter-spacing:-.03em;max-width:16ch}
-p{font-size:clamp(1.05rem,2.4vw,1.6rem);max-width:36ch;line-height:1.3}
-.hint{opacity:.7;font-size:.95rem}
-wrapped-stat{display:block;font-size:clamp(4.5rem,22vw,13rem);font-weight:800;line-height:.85;letter-spacing:-.05em;font-variant-numeric:tabular-nums;color:var(--ac)}
-.rows{display:grid;gap:.9rem;width:min(100%,46rem)}
-.row{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;align-items:end}
-.row b{font-size:clamp(1.05rem,2.6vw,1.5rem)}
-.row span{font-weight:800;font-variant-numeric:tabular-nums}
-.row i{grid-column:1/-1;display:block;height:.7rem;background:color-mix(in srgb,var(--fg) 18%,transparent);border-radius:9px;overflow:hidden}
-.row i::after{content:"";display:block;height:100%;background:var(--ac);border-radius:9px;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
-wrapped-slide[on] .row i::after{transform:scaleX(var(--w))}
-.row small{grid-column:1/-1;opacity:.75;font-size:.9rem}
-ul{margin:0;padding:0;list-style:none;display:grid;gap:.8rem;max-width:40rem}
-li{font-size:clamp(1.05rem,2.4vw,1.45rem);line-height:1.25}
-li b{color:var(--ac)}
-#bar{position:fixed;top:0;left:0;height:6px;width:100%;background:linear-gradient(90deg,#ff6fa5,#ffd84a,#7ee8d0,#00a4dc,#aa5cc3);transform-origin:left;transform:scaleX(0);z-index:9}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row i::after{transition:none}wrapped-slide::before,wrapped-slide::after{animation:none}.w{opacity:1;transform:none}wrapped-slide[on] wrapped-stat,wrapped-slide[on] li,wrapped-slide[on] .pie .fill{animation:none;--p:360deg}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.row i::after{transition:none}.w{opacity:1;transform:none}wrapped-slide[on] wrapped-stat,wrapped-slide[on] li,wrapped-slide[on] .pie .fill{animation:none;--p:360deg}}
 </style>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas>
 <div id="bar"></div>
 <main>
 
 <wrapped-slide theme="ink">
   <h1>Jellyfin<br>Wrapped<br>2026</h1>
-  <p>A look back on the best service you pay for with your love and admiration for me! Nine users, 0 subscriptions.</p>
-  <p class="hint">You can always send me money, of course!</p>
+  <p>A look back on the best service you pay for with your love and admiration! Nine users, 0 subscriptions.</p>
+  <p class="hint">You can always also send me money, of course!</p>
 </wrapped-slide>
 
 <wrapped-slide theme="pink">
   <h2>Together you streamed</h2>
   <wrapped-stat value="400" suffix=" h"></wrapped-stat>
-  <p>That’s almost 17 full days of content, served from a box that is definitely on fire.</p>
+  <p>That’s almost 17 full days of content, served from a small little box on a shelf.</p>
 </wrapped-slide>
 
 <wrapped-slide theme="cyan">
@@ -120,7 +119,7 @@ li b{color:var(--ac)}
   <h2>Brent, and Jolien</h2>
   <wrapped-stat value="22" suffix=" h"></wrapped-stat>
   <ul>
-    <li><b>Probably Brent:</b> cartoons that aren’t for children, vampires in a house share, and Britons lying on camera. A balanced diet, if you squint. Rick and Morty season 9 vanished in one Friday night, minus episode 4, which got away.</li>
+    <li><b>Probably Brent:</b> cartoons that aren’t for children, vampires in a house share, and Britons lying on camera. A balanced diet, if you squint. Rick and Morty season 9 vanished in one Friday night, minus episode 4, which probable didn't work but was never reported.</li>
     <li><b>Probably Jolien:</b> Death Becomes Her, Anora, and the Mario movie three nights in a row.</li>
     <li><b>Definitely both:</b> Would I Lie to You? (10.5 h) and a Tulsa King episode paused for 8 hours.</li>
   </ul>
@@ -185,12 +184,15 @@ li b{color:var(--ac)}
 </wrapped-slide>
 
 </main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
+/* ---------- web components ---------- */
 class WrappedSlide extends HTMLElement{
   connectedCallback(){
     this.io=new IntersectionObserver(([e])=>{
       if(e.isIntersecting){this.setAttribute('on','');this.querySelectorAll('wrapped-stat').forEach(s=>s.run())}
-    },{threshold:.5});
+    },{threshold:.4});
     this.io.observe(this);
   }
 }
@@ -216,12 +218,164 @@ class WrappedBars extends HTMLElement{
 customElements.define('wrapped-slide',WrappedSlide);
 customElements.define('wrapped-stat',WrappedStat);
 customElements.define('wrapped-bars',WrappedBars);
+
 document.querySelectorAll('h1,h2').forEach(h=>{let i=0;[...h.childNodes].forEach(n=>{if(n.nodeType!==3)return;const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const s=document.createElement('span');s.className='w';s.style.setProperty('--i',i++);s.textContent=t;f.append(s)});n.replaceWith(f)})});
-const slides=[...document.querySelectorAll('wrapped-slide')];
-const par=()=>slides.forEach(s=>{const r=s.getBoundingClientRect();s.style.setProperty('--py',Math.max(-1,Math.min(1,r.top/innerHeight)).toFixed(3))});
-addEventListener('scroll',par,{passive:true});par();
 addEventListener('scroll',()=>{const d=document.documentElement;
   document.getElementById('bar').style.transform='scaleX('+scrollY/Math.max(1,d.scrollHeight-innerHeight)+')'},{passive:true});
+
+/* ---------- Three.js scroll scene ---------- */
+const slides=[...document.querySelectorAll('wrapped-slide')];
+const fallback=()=>document.documentElement.classList.add('nogl');
+(function initGL(){
+  if(!window.THREE||matchMedia('(prefers-reduced-motion:reduce)').matches)return fallback();
+  let R;
+  try{R=new THREE.WebGLRenderer({canvas:document.getElementById('gl'),antialias:true})}catch(e){return fallback()}
+  R.autoClear=false;R.setPixelRatio(Math.min(devicePixelRatio,1.75));
+
+  // tie-dye background shader, palette follows the current slide
+  const U={t:{value:0},r:{value:new THREE.Vector2(1,1)},p:{value:0},
+    c1:{value:new THREE.Color()},c2:{value:new THREE.Color()},c3:{value:new THREE.Color()},c4:{value:new THREE.Color()}};
+  const FS=`uniform float t,p;uniform vec2 r;uniform vec3 c1,c2,c3,c4;
+  void main(){vec2 uv=(gl_FragCoord.xy-.5*r)/min(r.x,r.y);
+    float d=length(uv-vec2(.25*sin(t*.2+p*3.),.25*cos(t*.17+p*2.)));
+    float a=atan(uv.y,uv.x);
+    float w=d*6.+.7*sin(a*3.+t*.4+p*6.)+.35*sin(uv.x*4.+t*.3)+.3*sin(uv.y*5.-t*.25);
+    float k=.5+.5*sin(w*3.1416);
+    float k2=.5+.5*sin(w*1.7+a*2.-t*.3);
+    float m=smoothstep(.2,.8,.5+.5*sin(d*3.-t*.25+p*4.));
+    gl_FragColor=vec4(mix(mix(c1,c2,k),mix(c3,c4,k2),m),1.);}`;
+  const bgScene=new THREE.Scene(),bgCam=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
+  bgScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,vertexShader:'void main(){gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:FS,depthTest:false})));
+
+  // 3D scene
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(50,1,.1,60);cam.position.z=8;
+  scene.add(new THREE.AmbientLight(0xffffff,.7));
+  const sun=new THREE.DirectionalLight(0xffffff,.9);sun.position.set(3,5,6);scene.add(sun);
+  const pl=new THREE.PointLight(0xff6fa5,1.2,30);pl.position.set(-4,-2,4);scene.add(pl);
+
+  // detailed jellyfish: ribbed bell with scalloped rim, inner bell, glowing gonads, rim beads, spots, oral arms, gradient tentacles
+  const bellGeo=(sx,sy)=>{
+    const pr=[];for(let i=0;i<=22;i++){const a=i/22*Math.PI/2;pr.push(new THREE.Vector2(Math.sin(a)*(1+.1*Math.pow(Math.sin(a),6)),Math.cos(a)*.85))}
+    const g=new THREE.LatheGeometry(pr,64),P=g.attributes.position;
+    for(let i=0;i<P.count;i++){
+      const x=P.getX(i),y=P.getY(i),z=P.getZ(i),th=Math.atan2(z,x),r=Math.hypot(x,z),rim=Math.pow(Math.max(0,1-y/.85),3);
+      const nr=r*(1+.03*Math.cos(th*8)*Math.min(1,r)+.05*rim*Math.cos(th*16));
+      P.setXYZ(i,Math.cos(th)*nr*sx,(y-.05*rim*Math.abs(Math.sin(th*8)))*sy,Math.sin(th)*nr*sx);
+    }
+    g.computeVertexNormals();return g;
+  };
+  const outerG=bellGeo(1,1),innerG=bellGeo(.72,.78),gonadG=new THREE.SphereGeometry(.2,14,10);
+  const spotA=[],rimA=[];
+  for(let i=0;i<48;i++){const a=.25+Math.random()*1.2,th=Math.random()*6.283;spotA.push(Math.cos(th)*Math.sin(a),Math.cos(a)*.85,Math.sin(th)*Math.sin(a))}
+  for(let i=0;i<48;i++){const th=i/48*6.283;rimA.push(Math.cos(th)*1.03,-.03,Math.sin(th)*1.03)}
+  const mkPts=(arr,col,size)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(arr),3));
+    return new THREE.Points(g,new THREE.PointsMaterial({color:col,size,transparent:true,opacity:.95,blending:THREE.AdditiveBlending,depthWrite:false}))};
+  const white=new THREE.Color(0xffffff);
+  const mkJelly=(col,o)=>{
+    const c=new THREE.Color(col),g=new THREE.Group(),bg=new THREE.Group();g.add(bg);
+    bg.add(new THREE.Mesh(outerG,new THREE.MeshStandardMaterial({color:c,emissive:c.clone().multiplyScalar(.35),roughness:.2,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false})));
+    bg.add(new THREE.Mesh(innerG,new THREE.MeshStandardMaterial({color:c.clone().lerp(white,.35),emissive:c.clone().multiplyScalar(.6),roughness:.4,transparent:true,opacity:.55,side:THREE.DoubleSide,depthWrite:false})));
+    const gm=new THREE.MeshStandardMaterial({color:0xfff4e0,emissive:c.clone().lerp(white,.5),emissiveIntensity:.9,transparent:true,opacity:.9});
+    for(let i=0;i<4;i++){const m=new THREE.Mesh(gonadG,gm),a=i*Math.PI/2+.4;m.position.set(Math.cos(a)*.36,.32,Math.sin(a)*.36);m.scale.set(1,.32,1.25);m.rotation.y=-a;bg.add(m)}
+    bg.add(mkPts(rimA,0xfff4e0,.07));bg.add(mkPts(spotA.slice(0,o.spots*3),0xffffff,.06));
+    const arms=[],R=o.rows;
+    for(let i=0;i<o.arms;i++){
+      const m=new THREE.Mesh(new THREE.PlaneGeometry(.2,1,1,R-1),new THREE.MeshStandardMaterial({color:c.clone().lerp(white,.4),emissive:c.clone().multiplyScalar(.5),transparent:true,opacity:.7,side:THREE.DoubleSide,depthWrite:false}));
+      m.frustumCulled=false;g.add(m);arms.push(m);
+    }
+    const tent=[],M=o.M,tc=c.clone().multiplyScalar(.45),cc=new THREE.Color(0xfff4e0);
+    for(let i=0;i<o.tent;i++){
+      const tg=new THREE.BufferGeometry(),colr=new Float32Array(M*3);
+      tg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(M*3),3));
+      for(let q=0;q<M;q++){const x=cc.clone().lerp(tc,q/(M-1));colr.set([x.r,x.g,x.b],q*3)}
+      tg.setAttribute('color',new THREE.BufferAttribute(colr,3));
+      const l=new THREE.Line(tg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.9}));l.frustumCulled=false;g.add(l);tent.push(l);
+    }
+    return{g,bg,tent,arms,nT:o.tent,M,R};
+  };
+  const swim=(J,t,ph)=>{
+    const s=Math.sin(t*2.4+ph);J.bg.scale.set(1-.05*s,1+.1*s,1-.05*s);
+    J.tent.forEach((l,i)=>{const a=i/J.nT*6.283+.2,p=l.geometry.attributes.position,len=2.2+((i*37)%5)*.18;
+      for(let q=0;q<J.M;q++){const w=q/(J.M-1);
+        p.setXYZ(q,Math.cos(a)*.92*(1-w*.5)+Math.sin(t*2.2+q*.5+i+ph)*.15*w,-.03-w*len,Math.sin(a)*.92*(1-w*.5)+Math.cos(t*1.8+q*.45+i+ph)*.15*w)}
+      p.needsUpdate=true});
+    J.arms.forEach((m,i)=>{const a=i/J.arms.length*6.283+.5,p=m.geometry.attributes.position,tx=-Math.sin(a),tz=Math.cos(a);
+      for(let q=0;q<J.R;q++){const w=q/(J.R-1),cx=Math.cos(a)*.24*(1-w*.3)+Math.sin(t*1.8+q*.55+i+ph)*.18*w,cz=Math.sin(a)*.24*(1-w*.3)+Math.cos(t*1.5+q*.5+i+ph)*.18*w,cy=.1-w*1.7,h=.05+.11*w+.04*Math.sin(q*1.3+t*2+i);
+        p.setXYZ(q*2,cx-tx*h,cy,cz-tz*h);p.setXYZ(q*2+1,cx+tx*h,cy,cz+tz*h)}
+      p.needsUpdate=true});
+  };
+  const hero=mkJelly(0xff6fa5,{tent:18,M:20,arms:4,rows:16,spots:48});
+  const jelly=hero.g;scene.add(jelly);
+
+  // schools of small jellyfish that swim past as you scroll
+  const cols=[0xff6fa5,0x5ee7ff,0xffe14a,0x7ee8d0,0xc58bff];
+  const anchors=[1,2,3,5,7,9,11,13,14,16,17];
+  const shapes=anchors.map((a,i)=>{
+    const g=new THREE.Group(),offs=[[0,0,0],[.9,.55,-1],[-.8,-.5,.8]],szs=[.55,.4,.45];
+    const js=offs.map((o,n)=>{const J=mkJelly(cols[(i+n)%5],{tent:9,M:11,arms:3,rows:9,spots:28});J.ph=n*1.7+i;J.g.position.set(o[0],o[1],o[2]);J.g.scale.setScalar(szs[n]);g.add(J.g);return J});
+    scene.add(g);return{m:g,js,a,side:i%2?1:-1,dy:i%2?.55:-.55,z:(i%3)-1};
+  });
+
+  // swirling confetti vortex
+  const PN=220,pa=new Float32Array(PN*3);
+  for(let i=0;i<PN;i++){const r=2+Math.random()*8,an=Math.random()*6.283;pa[i*3]=Math.cos(an)*r;pa[i*3+1]=Math.sin(an)*r;pa[i*3+2]=-8+Math.random()*12}
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pa,3));
+  const pts=new THREE.Points(pg,new THREE.PointsMaterial({size:.07,color:0xfff4e0,transparent:true,opacity:.75}));
+  scene.add(pts);
+
+  // slide palettes come from the CSS custom properties
+  const pal=slides.map(el=>{const cs=getComputedStyle(el);return[1,2,3,4].map(n=>new THREE.Color(cs.getPropertyValue('--c'+n).trim()))});
+  let tops=[],hw=2,halfH=3.73,k=1;
+  const measure=()=>{tops=slides.map(el=>({t:el.getBoundingClientRect().top+scrollY,h:el.offsetHeight}))};
+  const resize=()=>{
+    const w=innerWidth,h=innerHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+    U.r.value.set(w*R.getPixelRatio(),h*R.getPixelRatio());
+    halfH=Math.tan(25*Math.PI/180)*8;hw=halfH*cam.aspect;k=Math.min(1.3,Math.max(.55,hw*.5));measure();
+  };
+  addEventListener('resize',resize);addEventListener('load',resize);
+  if('ResizeObserver'in window)new ResizeObserver(measure).observe(document.querySelector('main'));
+  resize();
+
+  const target=()=>{
+    const y=scrollY+innerHeight*.5;let i=0;
+    for(let j=0;j<tops.length;j++)if(tops[j].t<=y)i=j;
+    return i+(y-tops[i].t)/tops[i].h-.5;
+  };
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  let sm=target(),t=0,last=performance.now();
+  (function frame(now){
+    requestAnimationFrame(frame);
+    const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+    const tg=target(),vel=clamp(tg-sm,-1.5,1.5);sm+=(tg-sm)*Math.min(1,dt*7);
+    // palette blend
+    const sc=clamp(sm,0,slides.length-1),i=Math.floor(sc),j=Math.min(i+1,slides.length-1),f=sc-i,ff=f*f*(3-2*f);
+    ['c1','c2','c3','c4'].forEach((c,n)=>U[c].value.copy(pal[i][n]).lerp(pal[j][n],ff));
+    U.t.value=t;U.p.value=sm*.25;
+    // jellyfish: floats up and shrinks away as you leave the intro
+    jelly.visible=sm<1.6;
+    if(jelly.visible){
+      const s2=Math.max(0,1-sm/1.4);
+      jelly.position.set(hw*(cam.aspect>1?.42:.3),-halfH*.12+sm*halfH*1.7,0);
+      jelly.rotation.y=t*.5+sm*2;jelly.rotation.z=Math.sin(t*.8)*.12;
+      jelly.scale.setScalar(k*1.05*(.4+s2*.9));
+      swim(hero,t,0);
+    }
+    // schools of jellyfish swim across as you scroll
+    shapes.forEach(o=>{
+      const d=sm-o.a,v=Math.max(0,1.3-Math.abs(d)),e=v*v*(3-2*Math.min(v,1));
+      o.m.visible=e>.01;if(!o.m.visible)return;
+      o.m.position.set(-o.side*d*hw*1.7,-d*halfH*.5+o.dy*halfH+Math.sin(t*.9+o.a)*.2,o.z);
+      o.m.rotation.z=o.side*.5+Math.sin(t*.7+o.a)*.1;
+      o.m.scale.setScalar(k*Math.min(1,e*1.2));
+      o.js.forEach(J=>swim(J,t,J.ph));
+    });
+    // camera: whoosh on fast scrolls, vortex rotation
+    cam.fov=50+Math.min(Math.abs(vel)*14,9);cam.updateProjectionMatrix();
+    cam.rotation.z=Math.sin(sm*.8)*.05+vel*.03;cam.position.x=Math.sin(sm*.6)*.25;
+    pts.rotation.z=sm*.35+t*.04;pts.rotation.y=Math.sin(sm*.4)*.3;
+    R.clear();R.render(bgScene,bgCam);R.clearDepth();R.render(scene,cam);
+  })(last);
+})();
 </script>
 </body>
 </html>
